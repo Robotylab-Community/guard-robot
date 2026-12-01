@@ -1,0 +1,3 @@
+#pragma once
+/* Run python setup_access.py to generate main/robot_access.h */
+#define ROBOT_ACCESS_KEY ""

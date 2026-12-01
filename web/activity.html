@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot Guard — Activity Log</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>ROBOT GUARD</h2>
+    <a class="sidebar-link" href="index.html">Dashboard</a>
+    <a class="sidebar-link" href="arm.html">Arm Control</a>
+    <a class="sidebar-link" href="alerts.html">Alerts Archive</a>
+    <a class="sidebar-link active" href="activity.html">Activity Log</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <h1>Activity Log</h1>
+        <p class="page-subtitle">Patrol movements and detection events.</p>
+      </div>
+      <a class="back-link" href="index.html">← Dashboard</a>
+    </header>
+
+    <section class="log-card activity-log-card">
+      <h2>Patrol &amp; Alert Log</h2>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Type</th>
+              <th>Location</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="logBody">
+            <tr id="emptyLogRow">
+              <td colspan="4">No activity yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="activity.js"></script>
+</body>
+</html>

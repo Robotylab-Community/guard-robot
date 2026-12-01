@@ -1,1 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot Guard</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #8f9db8;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  padding: 30px 24px;
+  background: #0a1b39;
+  color: white;
+}
+
+.content {
+  margin-left: 260px;
+  padding: 28px 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar h2 {
+  margin: 0 0 35px;
+}
+
+.sidebar button,
+.sidebar-link {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #aeb7ca;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sidebar button:hover,
+.sidebar button.active,
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #687795;
+  color: white;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #27324c;
+}
+
+.page-subtitle {
+  margin: 7px 0 0;
+  color: #515b70;
+}
+
+.back-link {
+  padding: 11px 15px;
+  border-radius: 10px;
+  background: #657493;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.archive-card {
+  margin-top: 25px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.archive-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.archive-heading h2 {
+  margin: 0;
+  color: #27324c;
+}
+
+.archive-heading strong {
+  color: #657493;
+}
+
+.archive-empty {
+  margin: 30px 0 4px;
+  color: #6a7180;
+  text-align: center;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.archive-alert {
+  overflow: hidden;
+  border: 1px solid #d7dce6;
+  border-radius: 16px;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.archive-alert:hover,
+.archive-alert:focus-visible {
+  border-color: #657493;
+  box-shadow: 0 8px 20px rgba(39, 50, 76, 0.15);
+}
+
+.archive-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: #dedede;
+}
+
+.archive-image img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archive-image img.show {
+  display: block;
+}
+
+.archive-image-fallback {
+  color: #657493;
+  font-weight: bold;
+}
+
+.archive-details {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  color: #515b70;
+}
+
+.archive-details strong {
+  color: #27324c;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 18px;
+  background: #f8f8f5;
+}
+
+.card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #6a7180;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card strong {
+  display: block;
+  font-size: 22px;
+  color: #3c496b;
+}
+
+.map-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.map-card h2 {
+  margin: 0 0 15px;
+  color: #27324c;
+}
+
+.map {
+  position: relative;
+  height: 400px;
+  border: 2px solid #303a58;
+  background: #8c9ab4;
+}
+
+.qr {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border: none;
+  border-radius: 50%;
+  background: #465373;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qr1 { left: 6%;  bottom: 4%; }
+.qr2 { left: 6%;  top: 4%; }
+.qr3 { right: 6%; top: 4%; }
+.qr4 { right: 6%; bottom: 4%; }
+
+.robot {
+  position: absolute;
+  left: 16%;
+  top: 7%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  transition: left 0.7s ease, top 0.7s ease;
+}
+
+.robot span {
+  padding: 7px 12px;
+  border-radius: 18px;
+  background: #f8f8f5;
+  color: #515b70;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+   flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.controls button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start-button {
+  background: #657493;
+  color: white;
+}
+
+.stop-button {
+  background: #e4e5e7;
+  color: #3c465d;
+}
+
+.speed-control {
+  display: flex;
+    flex: 1 1 240px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #e4e5e7;
+}
+
+.speed-control label {
+  color: #3c465d;
+  font-weight: bold;
+}
+
+.speed-control input {
+  width: 130px;
+  cursor: pointer;
+  accent-color: #465373;
+}
+
+.speed-control strong {
+  min-width: 42px;
+  color: #303a58;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 306px;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.workspace .map-card {
+  margin-top: 0;
+}
+
+.alert-card {
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.alert-card h2 {
+  margin: 0 0 15px;
+  color: #27324c;
+}
+
+.captured-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: #dedede;
+}
+
+.suspected {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #465373;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.person {
+  font-size: 70px;
+}
+
+.label {
+  margin: 16px 0 5px;
+  color: #6a7180;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.view-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #e4e5e7;
+  color: #3c465d;
+  cursor: pointer;
+}
+
+.view-button:hover {
+  background: #465373;
+  color: white;
+}
+
+@media (max-width: 1000px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 27, 57, 0.65);
+}
+
+.image-modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 24px;
+  border-radius: 22px;
+  background: #f8f8f5;
+  color: #27324c;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-box h2 {
+  margin: 0 0 18px;
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: #27324c;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.modal-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  border-radius: 16px;
+  background: #dedede;
+}
+
+.modal-image .person {
+  font-size: 140px;
+}
+
+.modal-box p {
+  margin: 18px 0 0;
+  color: #515b70;
+}
+
+.test-alert-button {
+  background: #b83a48;
+  color: white;
+}
+
+.test-alert-button:hover {
+  background: #922d39;
+}
+
+.log-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.log-card h2 {
+  margin: 0 0 16px;
+  color: #27324c;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.log-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.log-table th,
+.log-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #d9dce2;
+}
+
+.log-table th {
+  color: #6a7180;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.log-table td {
+  color: #3c496b;
+}
+
+#emptyLogRow td {
+  padding: 26px;
+  text-align: center;
+  color: #6a7180;
+}
+
+.upload-button {
+  display: block;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #e4e7ed;
+  color: #3c496b;
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-button:hover {
+  background: #d7dbe4;
+}
+
+.uploaded-image {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.uploaded-image.show {
+  display: block;
+}
+
+.settings-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.settings-card h2 {
+  margin: 0 0 16px;
+  color: #27324c;
+}
+
+.device-status {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.device-item {
+  padding: 18px;
+  border-radius: 14px;
+  background: #eef0f4;
+}
+
+.device-item span {
+  display: block;
+  margin-bottom: 8px;
+  color: #6a7180;
+  font-weight: 700;
+}
+
+.device-item strong {
+  color: #b83a48;
+}
+
+.resume-button {
+  background: #27845b;
+  color: white;
+}
+
+.resume-button:hover {
+  background: #1e6948;
+}
+
+.arm-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.arm-card h2 {
+  margin: 0 0 16px;
+  color: #27324c;
+}
+
+.arm-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.arm-controls button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #687795;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.arm-controls button:hover {
+  background: #4f5f80;
+}
+
+.arm-card p {
+  margin: 18px 0 0;
+  color: #515b70;
+}
+
+.camera-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.camera-card h2 {
+  margin: 0 0 16px;
+  color: #27324c;
+}
+
+#liveCameraPreview {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #dedede;
+}
+
+.camera-stream {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #dedede;
+}
+
+.camera-stream #liveCameraPreview {
+  border-radius: 0;
+}
+
+#detectionOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+
+  .sidebar h2 {
+    flex: 0 0 auto;
+    margin: 0 8px 0 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .sidebar button,
+  .sidebar-link {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 18px 14px 28px;
+  }
+
+  .topbar h1 {
+    font-size: 24px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .card {
+    min-width: 0;
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .card strong {
+    overflow-wrap: anywhere;
+    font-size: 19px;
+  }
+
+  .workspace,
+  .device-status,
+  .arm-controls {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .map-card,
+  .alert-card,
+  .log-card,
+  .settings-card,
+  .arm-card,
+  .camera-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .map {
+    height: 310px;
+  }
+
+  .qr {
+    width: 54px;
+    height: 54px;
+    font-size: 14px;
+  }
+
+  .robot {
+    gap: 4px;
+    font-size: 24px;
+  }
+
+  .robot span {
+    max-width: 120px;
+    padding: 6px 9px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .controls button,
+  .speed-control {
+    min-width: 0;
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .speed-control {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .speed-control input {
+    width: min(42vw, 150px);
+  }
+
+  .captured-image {
+    height: 220px;
+  }
+
+  .modal-box {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .modal-image {
+    height: min(58vh, 380px);
+  }
+
+  .image-modal {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .speed-control {
+    grid-column: auto;
+  }
+}
+
+.camera-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8f8f5;
+}
+
+.camera-card h2 {
+  margin: 0 0 16px;
+  color: #27324c;
+}
+
+#liveCameraPreview {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #dedede;
+}
+
+.arm-card h2 {
+  margin: 0 0 20px;
+}
+
+.arm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.joint-controls {
+  display: grid;
+  gap: 16px;
+}
+
+.joint-control,
+.gripper-control,
+.preset-control {
+  display: grid;
+  gap: 8px;
+  color: #3c465d;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.joint-control span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.joint-control strong {
+  color: #657493;
+}
+
+.joint-control input {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #465373;
+}
+
+.gripper-control {
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.gripper-control button,
+.preset-control button {
+  padding: 9px 12px;
+  border: 1px solid #cdd3de;
+  border-radius: 9px;
+  background: white;
+  color: #3c465d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gripper-control button:hover,
+.preset-control button:hover {
+  background: #465373;
+  color: white;
+}
+
+.preset-control {
+  grid-template-columns: auto repeat(4, auto);
+  align-items: center;
+  gap: 8px;
+}
+
+.arm-visual {
+  display: grid;
+  place-items: center;
+  min-height: 270px;
+  border-radius: 18px;
+  background: #eef0f4;
+  color: #657493;
+  font-weight: bold;
+}
+.arm-svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.arm-base-shape {
+  fill: #cbd2de;
+  stroke: #465373;
+  stroke-width: 3;
+}
+
+.arm-segment {
+  stroke: #667694;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.arm-segment.small {
+  stroke-width: 13;
+}
+
+.arm-joint {
+  fill: #f8f8f5;
+  stroke: #465373;
+  stroke-width: 6;
+}
+
+.gripper-line {
+  stroke: #465373;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+@media (max-width: 760px) {
+  .arm-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .preset-control {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preset-control span {
+    grid-column: 1 / -1;
+  }
+}
+
+
+.car-card {
+  margin-top: 20px;
+  padding: 28px;
+  border-radius: 22px;
+  background: #f8f8f5;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.car-card h2 {
+  margin: 0;
+  color: #27324c;
+}
+
+.drive-controller {
+  margin-top: 22px;
+}
+
+.drive-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 86px);
+  grid-template-rows: repeat(3, 70px);
+  gap: 10px;
+  width: max-content;
+  padding: 10px;
+  border: 1px solid #d5dce8;
+  border-radius: 18px;
+  background: #eef1f6;
+  box-shadow: 0 10px 22px rgba(39, 50, 76, 0.1);
+}
+
+.direction-button {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  min-width: 0;
+  border: 1px solid #d3dae6;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #465373;
+  box-shadow: 0 3px 8px rgba(39, 50, 76, 0.08);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.direction-button b {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.direction-button small {
+  font-size: 11px;
+}
+
+.direction-button:hover {
+  background: #687795;
+  border-color: #687795;
+  color: #ffffff;
+  box-shadow: 0 7px 14px rgba(39, 50, 76, 0.17);
+  transform: translateY(-2px);
+}
+
+.direction-button:active {
+  transform: scale(0.97);
+}
+
+.drive-forward { grid-column: 2; grid-row: 1; }
+.drive-left { grid-column: 1; grid-row: 2; }
+.drive-right { grid-column: 3; grid-row: 2; }
+.drive-backward { grid-column: 2; grid-row: 3; }
+
+.direction-button.stop-button {
+  grid-column: 2;
+  grid-row: 2;
+  border-color: #b83a48;
+  background: #b83a48;
+  color: #ffffff;
+}
+
+.direction-button.stop-button:hover {
+  background: #922d39;
+  border-color: #922d39;
+  transform: translateY(-2px);
+}
+
+.direction-button.stop-button:active {
+  transform: scale(0.97);
+}
+
+.drive-hint,
+.car-status-line {
+  margin: 15px 0 0;
+  color: #515b70;
+  font-size: 14px;
+}
+
+.car-control-note {
+  min-height: 208px;
+  padding: 28px;
+  border-radius: 20px;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #e9edf4, #f2f4f7);
+  border: 1px solid #dbe1eb;
+  color: #515b70;
+}
+
+.car-control-note span {
+  color: #657493;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.car-control-note strong {
+  color: #27324c;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.car-control-note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .car-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .drive-pad {
+    margin-inline: auto;
+  }
+}
+
+</style>
+<script src="robot-client.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>ROBOT GUARD</h2>
+    <button class="active" id="dashboardButton">Dashboard</button>
+    <button id="liveMapButton">Live Map</button>
+    <button id="robotsButton">Robots</button>
+    <button id="settingsButton">Settings</button>
+    <a class="sidebar-link" href="#carControl">Car Control</a>
+    <a class="sidebar-link" href="#armControl">Arm Control</a>
+    <a class="sidebar-link" href="#alertsArchive">Alerts Archive</a>
+    <a class="sidebar-link" href="#activityLog">Activity Log</a>
+  </aside>
+
+  <main class="content">
+<section style="margin:20px;padding:20px;background:#fff;color:#172033;border:1px solid #ccd;border-radius:14px">
+<h2>Robot connection &amp; firmware</h2>
+<p>Open this page from the robot's local IP. Hold an arrow to drive; release to stop.</p>
+<input id="robotKey" type="password" autocomplete="off" placeholder="Robot access key">
+<button id="robotConnect">Connect</button><button id="robotStop">STOP</button>
+<button id="robotRelease">Release servo PWM — support arm</button>
+<button id="savedRobotPhoto">View saved photo on robot</button>
+<p id="robotConnection">Not connected. No motion commands sent.</p>
+<label>Application update <input id="robotFirmware" type="file" accept=".bin"></label>
+<button id="robotUpdate">Upload firmware over Wi-Fi</button>
+<p>Support arm and Release before updating. Upload robotguard_web_ota.bin only.</p>
+</section>
+
+    <header class="topbar">
+      <h1>Dashboard</h1>
+      <div class="user">🔔 👤</div>
+    </header>
+  <section class="stats" id="robots">
+  <div class="card">
+    <span>SECURITY ROBOTS</span>
+    <strong>1</strong>
+  </div>
+  <div class="card">
+    <span>ROBOT STATUS</span>
+    <strong id="statusValue">Stopped</strong>
+  </div>
+  <div class="card">
+    <span>CURRENT LOCATION</span>
+    <strong id="locationValue">QR2</strong>
+  </div>
+  <div class="card">
+    <span>ALERTS TODAY</span>
+    <strong id="alertsValue">1</strong>
+  </div>
+ 
+</section>
+<section class="workspace">
+<section class="map-card" id="liveMap">
+  <h2>Live Patrol Map</h2>
+
+  <div class="map">
+    <button class="qr qr1" data-location="QR1">QR1</button>
+    <button class="qr qr2" data-location="QR2">QR2</button>
+    <button class="qr qr3" data-location="QR3">QR3</button>
+    <button class="qr qr4" data-location="QR4">QR4</button>
+
+    <div class = "robot" id="robotMarker">
+        🚗 
+        <span> Robot at QR2</span>
+    </div>
+  </div>
+    <div class="controls">
+    <div style="width:100%;padding:12px 0">
+<p>دورة واحدة ٢ × ٢ متر. ابدئي أمام QR1. عند البدء تلف السيارة يمين، ثم QR2 وQR3 وQR4 والعودة إلى QR1 للتوقف.</p>
+<label>سرعة الدوريات % <input id="patrolSpeed" type="number" min="20" max="90" value="40" style="width:70px"></label>
+<label>مدة اليمين بالمللي ثانية <input id="patrolTurn" type="number" min="100" max="2000" step="20" placeholder="100–2000" style="width:100px"></label>
+<label>مهلة الوصول للرمز بالثواني <input id="patrolLeg" type="number" min="1" max="30" value="15" style="width:70px"></label>
+<button id="patrolTest" type="button">اختبار لفة يمين واحدة</button>
+<label><input id="patrolCalibrated" type="checkbox"> جرّبت اللفة بهذه السرعة وصارت ٩٠ درجة</label>
+<p id="patrolStatus">ثبّتي الكاميرا باتجاه السير. حرّري نبضات الذراع بعد إسنادها. الدوريات لا تتبع خط الأرض ولا تتجنب العوائق.</p>
+</div>
+<button id="startButton" class="start-button">Start patrol</button>
+    <button id="stopButton" class="stop-button">Stop robot</button>
+    <button id="resumeButton" class="resume-button">Acknowledge & Resume</button>
+    <button id="testAlertButton" class="test-alert-button">
+  Test person alert
+</button>
+        <div class="speed-control">
+      <label for="speedSlider">Speed:</label>
+      <input type="range" id="speedSlider" min="10" max="90" value="25" step="5">
+      <strong id="speedValue">50%</strong>
+    </div>
+  </div>
+</section>
+  <aside class="alert-card">
+    <h2>Latest Alert</h2>
+
+    <div class="captured-image">
+     <span class="suspected" id="alertObjectValue">PERSON · 92%</span>
+     <img id="alertPreview" class="uploaded-image" alt="Captured alert image"> 
+     <span class="person">👤</span>
+    </div>
+
+    <p class="label">LOCATION</p>
+    <strong id="alertLocationValue">Near QR3</strong>
+
+    <p class="label">DATE &amp; TIME</p>
+    <strong id="alertTimeValue">21 Sep 2026 - 18:00</strong>
+<label class="upload-button" for="imageUpload">Add received alert image</label>
+<input type="file" id="imageUpload" accept="image/*" hidden>
+    <button class="view-button" id="viewImageButton">View Captured Image</button>
+  </aside>
+</section>
+<section class="settings-card" id="settings">
+    <div class="connection-settings">
+  <label for="robotBaseUrl">Robot board URL</label>
+
+  <div class="connection-row">
+    <input
+      type="url"
+      id="robotBaseUrl"
+      value="http://10.159.181.66"
+      placeholder="http://10.159.181.66"
+    >
+    <button type="button" id="saveRobotUrlButton">Save & Connect</button>
+  </div>
+
+  <p id="connectionMessage">Set the board address, then save.</p>
+</div>
+  <h2>System Status</h2>
+
+  <div class="device-status">
+    <div class="device-item">
+      <span>Camera</span>
+      <strong id="cameraStatus">Offline</strong>
+    </div>
+
+    <div class="device-item">
+      <span>ESP32</span>
+      <strong id="espStatus">Offline</strong>
+    </div>
+    <div class="device-item">
+  <span>AI detection</span>
+  <strong id="aiStatus">Checking...</strong>
+</div>
+  </div>
+</section>
+<section class="camera-card" id="cameraFeed">
+  <h2>Live Camera Feed</h2>
+
+  <div class="camera-stream">
+    <img id="liveCameraPreview" alt="Live ESP32 camera feed">
+    <canvas id="detectionOverlay"></canvas>
+  </div>
+</section>
+
+<section class="car-card" id="carControl">
+  <div class="car-control-copy">
+    <h2>Car Control</h2>
+    <p class="page-subtitle">Drive the patrol car manually from the dashboard.</p>
+
+    <div class="drive-controller" aria-label="Car movement controls">
+      <div class="drive-pad">
+        <button class="direction-button drive-forward" data-car-command="Forward" type="button" aria-label="Move forward"><b>↑</b><small>Forward</small></button>
+        <button class="direction-button drive-left" data-car-command="Left" type="button" aria-label="Turn left"><b>←</b><small>Left</small></button>
+        <button class="direction-button stop-button" data-car-command="Stop" type="button" aria-label="Stop car"><b>■</b><small>Stop</small></button>
+        <button class="direction-button drive-right" data-car-command="Right" type="button" aria-label="Turn right"><b>→</b><small>Right</small></button>
+        <button class="direction-button drive-backward" data-car-command="Backward" type="button" aria-label="Move backward"><b>↓</b><small>Backward</small></button>
+      </div>
+      <p class="drive-hint">Tap a direction to drive. Use Stop before changing direction.</p>
+    </div>
+
+    <p class="car-status-line">Car status: <strong id="carStatus">Ready</strong></p>
+  </div>
+  <div class="car-control-note">
+    <span>Manual drive</span>
+    <strong>Use the arrows to choose the car direction.</strong>
+    <p>Hardware commands will be connected after we receive the ESP32 and L298N endpoints.</p>
+  </div>
+</section>
+
+<section class="arm-card" id="armControl">
+  <h2>Arm Control</h2>
+  <p class="page-subtitle">Adjust the robotic arm joints and choose quick positions.</p>
+  <div class="arm-connection">
+    <label for="armWsUrl">Robot address</label>
+    <input id="armWsUrl" type="url" value="" placeholder="Robot address" readonly>
+    <button id="armWsConnect" type="button">Connect</button>
+    <span id="armConnectionStatus" role="status" aria-live="polite">Disconnected</span>
+  </div>
+  <div class="arm-layout">
+    <div class="joint-controls">
+      <label class="joint-control">
+        <span>Base <strong id="baseValue">90°</strong></span>
+        <input type="range" id="baseSlider" min="0" max="180" value="90">
+      </label>
+      <label class="joint-control">
+        <span>Shoulder <strong id="shoulderValue">75°</strong></span>
+        <input type="range" id="shoulderSlider" min="0" max="180" value="75">
+      </label>
+      <label class="joint-control">
+        <span>Elbow <strong id="elbowValue">110°</strong></span>
+        <input type="range" id="elbowSlider" min="0" max="180" value="110">
+      </label>
+      <div class="gripper-control">
+        <span>Gripper</span>
+        <button id="gripOpenButton" type="button">Open</button>
+        <button id="gripCloseButton" type="button">Close</button>
+      </div>
+      <div class="preset-control">
+        <span>Quick preset</span>
+        <button data-preset="home" type="button">Home</button>
+        <button data-preset="pickup" type="button">Pick Up</button>
+        <button data-preset="dropoff" type="button">Drop Off</button>
+        <button data-preset="inspect" type="button">Inspect</button>
+      </div>
+    </div>
+
+    <div class="arm-visual">
+      <svg class="arm-svg" viewBox="0 0 430 300" role="img" aria-label="Robotic arm preview">
+            <ellipse cx="130" cy="268" rx="82" ry="17" class="arm-base-shape"/>
+            <rect x="92" y="238" width="76" height="28" rx="7" class="arm-base-shape"/>
+            <circle cx="130" cy="225" r="28" class="arm-joint"/>
+            <g id="armBasePivot" transform="rotate(0 130 225)">
+              <line x1="130" y1="225" x2="150" y2="130" class="arm-segment"/>
+              <circle cx="150" cy="130" r="17" class="arm-joint"/>
+              <g id="armShoulderPivot" transform="rotate(0 150 130)">
+                <line x1="150" y1="130" x2="330" y2="130" class="arm-segment"/>
+                <line x1="148" y1="143" x2="328" y2="143" class="arm-segment small"/>
+                <line x1="150" y1="130" x2="96" y2="207" class="arm-segment small"/>
+                <line x1="96" y1="207" x2="130" y2="225" class="arm-segment small"/>
+                <circle cx="96" cy="207" r="13" class="arm-joint"/>
+                <circle cx="330" cy="130" r="16" class="arm-joint"/>
+                <g id="armElbowPivot" transform="rotate(0 330 130)">
+                  <line x1="330" y1="130" x2="365" y2="128" class="arm-segment small"/>
+                  <circle cx="365" cy="128" r="13" class="arm-joint"/>
+                  <g id="armWristPivot" transform="rotate(0 365 128)">
+                    <line x1="365" y1="128" x2="382" y2="145" class="arm-segment small"/>
+                    <circle cx="382" cy="145" r="9" class="arm-joint"/>
+                    <g id="armGripper">
+                      <line id="gripperTop" x1="388" y1="141" x2="410" y2="120" class="gripper-line"/>
+                      <line id="gripperBottom" x1="388" y1="149" x2="412" y2="170" class="gripper-line"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+    </div>
+  </div>
+  <p>Arm status: <strong id="armStatus">Ready</strong></p>
+</section>
+
+<section class="archive-card" id="alertsArchive">
+  <div class="archive-heading">
+    <h2>Alerts Archive</h2>
+    <strong id="archiveCount">0 alerts</strong>
+  </div>
+  <p id="archiveEmpty" class="archive-empty">No saved alerts yet.</p>
+  <div id="archiveGrid" class="archive-grid"></div>
+</section>
+
+<section class="log-card activity-log-card" id="activityLog">
+  <h2>Activity Log</h2>
+  <div class="table-wrap">
+    <table class="log-table">
+      <thead><tr><th>Time</th><th>Type</th><th>Location</th><th>Details</th></tr></thead>
+      <tbody id="logBody"><tr id="emptyLogRow"><td colspan="4">No activity yet</td></tr></tbody>
+    </table>
+  </div>
+</section>
+  </main>
+
+  <div class="image-modal" id="imageModal">
+  <div class="modal-box">
+    <button class="close-button" id="closeImageButton">×</button>
+
+    <h2>Captured Image</h2>
+
+    <div class="modal-image">
+      <span class="suspected" id="modalObjectValue">PERSON · 92%</span>
+     <img id="modalPreview" class="uploaded-image" alt="Captured alert image">
+      <span class="person">👤</span>
+    </div>
+
+    <p>Near QR3 · 21 Sep 2026 · 18:00</p>
+  </div>
+</div>
+  <div class="image-modal" id="archiveImageModal">
+    <div class="modal-box">
+      <button class="close-button" id="closeArchiveImageButton" type="button">×</button>
+      <h2 id="archiveModalTitle">Captured Alert</h2>
+      <div class="modal-image">
+        <img id="archiveModalPreview" class="uploaded-image" alt="Archived alert image">
+        <span class="person" id="archiveModalFallback">👤</span>
+      </div>
+      <p id="archiveModalDetails"></p>
+    </div>
+  </div>
+  <script src="alert-storage.js"></script>
+  <script src="script.js?v=20261020"></script>
+  <script src="arm.js?v=20261023"></script>
+  <script src="alerts.js"></script>
+
+</body>
+</html>

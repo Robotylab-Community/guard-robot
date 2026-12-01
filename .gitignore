@@ -1,0 +1,11 @@
+build/
+firmware/build/
+managed_components/
+firmware/managed_components/
+firmware/sdkconfig
+sdkconfig.old
+firmware/sdkconfig.old
+__pycache__/
+firmware/main/robot_access.h
+firmware/components/imx_wifi/include/wifi_credentials.h
+*.bin

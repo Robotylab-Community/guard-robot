@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot Guard — Alerts Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>ROBOT GUARD</h2>
+    <a class="sidebar-link" href="index.html">Dashboard</a>
+    <a class="sidebar-link" href="arm.html">Arm Control</a>
+    <a class="sidebar-link active" href="alerts.html">Alerts Archive</a>
+    <a class="sidebar-link" href="activity.html">Activity Log</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <h1>Alerts Archive</h1>
+        <p class="page-subtitle">Every saved detection from this browser.</p>
+      </div>
+      <a class="back-link" href="index.html">← Dashboard</a>
+    </header>
+
+    <section class="archive-card">
+      <div class="archive-heading">
+        <h2>Captured alerts</h2>
+        <strong id="archiveCount">0 alerts</strong>
+      </div>
+
+      <p id="archiveEmpty" class="archive-empty">No saved alerts yet.</p>
+      <div id="archiveGrid" class="archive-grid"></div>
+    </section>
+  </main>
+
+  <div class="image-modal" id="archiveImageModal">
+    <div class="modal-box">
+      <button class="close-button" id="closeArchiveImageButton" type="button">×</button>
+      <h2 id="archiveModalTitle">Captured Alert</h2>
+      <div class="modal-image">
+        <img id="archiveModalPreview" class="uploaded-image" alt="Archived alert image">
+        <span class="person" id="archiveModalFallback">👤</span>
+      </div>
+      <p id="archiveModalDetails"></p>
+    </div>
+  </div>
+
+  <script src="alert-storage.js"></script>
+  <script src="alerts.js"></script>
+</body>
+</html>

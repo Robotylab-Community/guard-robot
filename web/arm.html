@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot Guard — Arm Control</title>
+  <link rel="stylesheet" href="style.css">
+<script src="robot-client.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>ROBOT GUARD</h2>
+    <a class="sidebar-link" href="index.html">Dashboard</a>
+    <a class="sidebar-link active" href="arm.html">Arm Control</a>
+    <a class="sidebar-link" href="alerts.html">Alerts Archive</a>
+    <a class="sidebar-link" href="activity.html">Activity Log</a>
+  </aside>
+
+  <main class="content">
+<section style="margin:20px;padding:20px;background:#fff;color:#172033;border:1px solid #ccd;border-radius:14px">
+<h2>Robot connection &amp; firmware</h2>
+<p>Open this page from the robot's local IP. Hold an arrow to drive; release to stop.</p>
+<input id="robotKey" type="password" autocomplete="off" placeholder="Robot access key">
+<button id="robotConnect">Connect</button><button id="robotStop">STOP</button>
+<button id="robotRelease">Release servo PWM — support arm</button>
+<button id="savedRobotPhoto">View saved photo on robot</button>
+<p id="robotConnection">Not connected. No motion commands sent.</p>
+<label>Application update <input id="robotFirmware" type="file" accept=".bin"></label>
+<button id="robotUpdate">Upload firmware over Wi-Fi</button>
+<p>Support arm and Release before updating. Upload robotguard_web_ota.bin only.</p>
+</section>
+
+    <header class="topbar">
+      <div>
+        <h1>Arm Control</h1>
+        <p class="page-subtitle">Adjust the robotic arm joints and choose quick positions.</p>
+      </div>
+      <a class="back-link" href="index.html">← Dashboard</a>
+    </header>
+
+    <section class="arm-card standalone-arm-card">
+      <h2>Robotic Arm Controller</h2>
+      <div class="arm-connection">
+        <label for="armWsUrl">Robot address</label>
+        <input id="armWsUrl" type="url" value="" placeholder="Robot address" readonly>
+        <button id="armWsConnect" type="button">Connect</button>
+        <span id="armConnectionStatus" role="status" aria-live="polite">Disconnected</span>
+      </div>
+      <div class="arm-layout">
+        <div class="joint-controls">
+          <label class="joint-control">
+            <span>Base <strong id="baseValue">90°</strong></span>
+            <input type="range" id="baseSlider" min="0" max="180" value="90">
+          </label>
+          <label class="joint-control">
+            <span>Shoulder <strong id="shoulderValue">75°</strong></span>
+            <input type="range" id="shoulderSlider" min="0" max="180" value="75">
+          </label>
+          <label class="joint-control">
+            <span>Elbow <strong id="elbowValue">110°</strong></span>
+            <input type="range" id="elbowSlider" min="0" max="180" value="110">
+          </label>
+          <div class="gripper-control">
+            <span>Gripper</span>
+            <button id="gripOpenButton">Open</button>
+            <button id="gripCloseButton">Close</button>
+          </div>
+          <div class="preset-control">
+            <span>Quick preset</span>
+            <button data-preset="home">Home</button>
+            <button data-preset="pickup">Pick Up</button>
+            <button data-preset="dropoff">Drop Off</button>
+            <button data-preset="inspect">Inspect</button>
+          </div>
+        </div>
+
+        <div class="arm-visual">
+          <svg class="arm-svg" viewBox="0 0 430 300" role="img" aria-label="Robotic arm preview">
+            <ellipse cx="130" cy="268" rx="82" ry="17" class="arm-base-shape"/>
+            <rect x="92" y="238" width="76" height="28" rx="7" class="arm-base-shape"/>
+            <circle cx="130" cy="225" r="28" class="arm-joint"/>
+            <g id="armBasePivot" transform="rotate(0 130 225)">
+              <line x1="130" y1="225" x2="150" y2="130" class="arm-segment"/>
+              <circle cx="150" cy="130" r="17" class="arm-joint"/>
+              <g id="armShoulderPivot" transform="rotate(0 150 130)">
+                <line x1="150" y1="130" x2="330" y2="130" class="arm-segment"/>
+                <line x1="148" y1="143" x2="328" y2="143" class="arm-segment small"/>
+                <line x1="150" y1="130" x2="96" y2="207" class="arm-segment small"/>
+                <line x1="96" y1="207" x2="130" y2="225" class="arm-segment small"/>
+                <circle cx="96" cy="207" r="13" class="arm-joint"/>
+                <circle cx="330" cy="130" r="16" class="arm-joint"/>
+                <g id="armElbowPivot" transform="rotate(0 330 130)">
+                  <line x1="330" y1="130" x2="365" y2="128" class="arm-segment small"/>
+                  <circle cx="365" cy="128" r="13" class="arm-joint"/>
+                  <g id="armWristPivot" transform="rotate(0 365 128)">
+                    <line x1="365" y1="128" x2="382" y2="145" class="arm-segment small"/>
+                    <circle cx="382" cy="145" r="9" class="arm-joint"/>
+                    <g id="armGripper">
+                      <line id="gripperTop" x1="388" y1="141" x2="410" y2="120" class="gripper-line"/>
+                      <line id="gripperBottom" x1="388" y1="149" x2="412" y2="170" class="gripper-line"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p>Arm status: <strong id="armStatus">Ready</strong></p>
+    </section>
+  </main>
+
+  <script src="arm.js?v=20261023"></script>
+
+</body>
+</html>

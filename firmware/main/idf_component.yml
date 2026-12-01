@@ -1,0 +1,11 @@
+dependencies:
+  # Keep the last known-good release for ESP-IDF 5.4.4. Version 2.5.0 was
+  # published later and its Kconfig currently fails this project with
+  # ESP_VIDEO_USE_CUSTOMIZED_ESP_H264_VERSION missing.
+  espressif/esp_video: 2.4.1
+  idf: '>=5.4'
+  mushbraindave/esp_cam_sensor_imx:
+    version: 0.2.0
+  espressif/coco_detect: 0.2.0
+  espressif/quirc: 1.2.0
+  espressif/esp-dl: ==3.1.5

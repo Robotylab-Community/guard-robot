@@ -10,3 +10,5 @@ else:
     print('Robot control / OTA key. Save this locally, do not share it:')
     print(key)
 print('Do not regenerate the key when building your next OTA update.')
+
+# Module: Hardware Integration & Vision System | Author: Alesar Alkateb

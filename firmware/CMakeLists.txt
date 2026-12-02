@@ -66,3 +66,5 @@ endif()
 
 set(PROJECT_VER "3.1.0")
 project(robotguard_web_ota)
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

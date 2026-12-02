@@ -52,3 +52,5 @@ int main(void){
  clock_us+=1000000;observe(500,500,100,true);motion_tick();assert(vision_state==V_FAULT);
  puts("PASS: synthetic calibrated home/track/grasp/lift, no repeated run, stale/lost/person stops");
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

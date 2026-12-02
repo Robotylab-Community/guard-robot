@@ -17,3 +17,5 @@ if(EXISTS "${creds}")
 else()
     message(STATUS "imx_wifi: no wifi_credentials.h - building without credentials")
 endif()
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

@@ -26,7 +26,16 @@
 By combining **QR Code waypoint navigation** with **real-time YOLO object detection**, the robot patrols designated zones, identifies obstacles or anomalies, and utilizes an onboard **3D-printed robotic arm** to physically clear its path. All telemetry, live video feeds, and manual overrides are accessible remotely through a lightweight **Web Control UI**.
 
 ---
+## 🚧 Project Status
 
+This project is **under active development** as part of the
+**RobotyLAB Community – Cohort 2**. Some features are still being built and tested.
+
+## 🐞 Found a Bug or Have an Idea?
+
+If you run into any issues or have suggestions, please open an
+[Issue](https://github.com/Robotylab-Community/guard-robot/issues).
+We'd love your feedback!
 ## ✨ Key Features
 
 * **Dual-Chip Architecture:** Offloads heavy AI vision and motor/servo control to the **ESP32-P4**, while dedicating the **ESP32-C6** to stable Wi-Fi networking and web serving.

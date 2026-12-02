@@ -48,3 +48,5 @@ int main(void){
  atomic_store(&confirmed,false);image_state=ESP_OTA_IMG_PENDING_VERIFY;rg_ota_boot_watch();verify_timeout(NULL);assert(reboots==2);rg_ota_confirm_ready();assert(validated==1);verify_timeout(NULL);assert(reboots==2);
  puts("PASS: OTA authentication, idle gate, size/layout/chip/project validation, interrupted upload, begin/write/end/commit failures, success, boot verification timer (host mocks)");
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

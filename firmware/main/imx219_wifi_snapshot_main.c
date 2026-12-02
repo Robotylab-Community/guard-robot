@@ -681,3 +681,5 @@ void app_main(void)
      * in the server, so the serial capture can stop here. */
     printf("\n==== done - serving at http://%s/ ====\n", ip);
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

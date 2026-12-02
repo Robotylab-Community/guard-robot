@@ -22,3 +22,5 @@
 /* Optional supervised forward search, no obstacle sensor. Disabled by default.
  * Each pulse is 200ms at 25%; max 10 pulses, then stops until explicit restart. */
 #define RG_VISION_ALLOW_SEARCH 0
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

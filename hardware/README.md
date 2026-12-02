@@ -1,5 +1,4 @@
-# Hardware (`hardware/`)
-
+# Hardware 
 This folder contains all hardware documentation, schematics, pinouts, Bill of Materials (BOM), and 3D CAD/enclosure files for **RobotGuard**.
 
 ## Contents

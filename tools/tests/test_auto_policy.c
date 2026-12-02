@@ -12,3 +12,5 @@ int main(void) {
  assert(rg_auto_photo_due(true,next+100000000,next));
  puts("PASS: first detection, cooldown, boundary, absence, reappearance");
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

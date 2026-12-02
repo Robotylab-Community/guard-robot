@@ -8,3 +8,5 @@ set BUILD_ERR=%errorlevel%
 popd
 if not "%BUILD_ERR%"=="0" exit /b %BUILD_ERR%
 python tools\check_release.py
+
+Module: Hardware Integration & Vision System | Author: Alesar Alkateb

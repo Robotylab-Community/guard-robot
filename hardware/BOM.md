@@ -2,7 +2,7 @@
 
 | Item | Component | Quantity | Notes |
 | --- | --- | --- | --- |
-| 1 | ESP32-S3 Dev Board / Module | 1 | Main controller |
+| 1 | ESP32-P4 Dev Board / Module | 1 | Main controller |
 | 2 | IMX219 Camera Module | 1 | MIPI-CSI camera |
 | 3 | Motor Driver | 1 | Drive motors |
 | 4 | Pan/Tilt Servos or Arm Servos | - | Update quantities |

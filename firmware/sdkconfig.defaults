@@ -1,5 +1,5 @@
 # Target
-CONFIG_IDF_TARGET="esp32p4"
+CONFIG_IDF_TARGET="esp32-p4"
 
 # PSRAM — frame buffers + the BMP row work live off SPIRAM
 CONFIG_SPIRAM=y

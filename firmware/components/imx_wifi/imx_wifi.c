@@ -210,3 +210,5 @@ esp_err_t imx_wifi_connect(char *ip_out, size_t ip_len)
     }
     return ESP_OK;
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

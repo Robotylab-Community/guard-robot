@@ -64,3 +64,5 @@ int main(void){
  puts("PASS: old >16 MiB addresses, app overlap and unexpected addresses rejected before all flash I/O");
  printf("PASS: empty, save, replace, reboot simulation, %d interrupted/error cases, 100 saves, bad input, missing partition\n",total*2);
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

@@ -43,3 +43,5 @@ int main(void) {
  char json[512];assert(robot_web_status(json,sizeof(json))>0);assert(strstr(json,"patrol_state"));
  puts("PASS: one lap, initial right turn, four ordered QR markers, duplicate/stale frames, wrong QR, leg timeout, camera timeout, stop/servo/OTA interlocks, bounded turn test, no arm output");
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

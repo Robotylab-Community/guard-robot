@@ -11,3 +11,5 @@ name=data[80:112].split(b'\0')[0]
 assert name==b'robotguard_web_ota', 'Wrong application project'
 print('Ready for OTA upload:',p.name,'bytes:',len(data))
 print('Upload this .bin only, not bootloader, partition table, ZIP or merged image.')
+
+#Module: Hardware Integration & Vision System | Author: Alesar Alkateb

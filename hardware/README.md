@@ -9,5 +9,4 @@ This folder contains all hardware documentation, schematics, pinouts, Bill of Ma
 ## Robot Guard Wiring Diagram
 
 ![Robot Guard wiring diagram](schematics/robot_guard_wiring.png)
-
 [View the GPIO pinout](pinout.md)

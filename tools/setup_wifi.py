@@ -32,3 +32,6 @@ if __name__ == '__main__':
     except (ValueError, OSError, KeyboardInterrupt) as error:
         print('Setup stopped:', error)
         raise SystemExit(1)
+
+
+# Module: Hardware Integration & Vision System | Author: Alesar Alkateb

@@ -3,6 +3,6 @@ This folder contains all hardware documentation, schematics, pinouts, Bill of Ma
 
 ## Contents
 - `BOM.md` — List of electronic and mechanical components
-- `pinout.md` — ESP32-S3 / camera / motor / servo GPIO mapping
+- `pinout.md` — ESP32-P4 / camera / motor / servo GPIO mapping
 - `schematics/` — Wiring diagrams and PCB schematics (KiCad, PDF, PNG)
 - `cad/` — 3D-printable parts and chassis models (STL, STEP)

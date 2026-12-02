@@ -11,3 +11,5 @@ lines.append('static const rg_asset_t assets[]={')
 for i,p in enumerate(files):lines.append('{'+json.dumps('/'+p.name)+','+json.dumps(mimes[p.suffix])+f',asset_{i},sizeof(asset_{i})'+'},')
 lines+=['};','const rg_asset_t *rg_asset_find(const char *path){for(size_t i=0;i<sizeof(assets)/sizeof(assets[0]);i++)if(!strcmp(path,assets[i].path))return &assets[i];return NULL;}']
 out.write_text('\n'.join(lines))
+
+# Module: Hardware Integration & Vision System | Author: Alesar Alkateb

@@ -111,3 +111,5 @@ esp_err_t rg_photo_write(const uint8_t *data, size_t len)
     active=next; current=h;
     return ESP_OK;
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

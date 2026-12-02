@@ -21,3 +21,5 @@ size_t rg_ai_status_json(char *out, size_t out_size);
 #ifdef __cplusplus
 }
 #endif
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

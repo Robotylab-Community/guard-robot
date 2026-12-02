@@ -28,8 +28,9 @@ rg_visual_target_t rg_find_red(const uint8_t *rgb, unsigned w, unsigned h)
             }
         }
         if(tail>best){best=tail;bx=sx;by=sy;}
-    }
-    /* Reject tiny noise and a frame dominated by red (including lens occlusion). */
+     }
+    /*// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c 
     if(best>=12 && best<=CELLS*3/5){result.found=true;result.x=(int)(bx*1000/(best*GRID));result.y=(int)(by*1000/(best*GRID));result.area=(int)(best*1000/CELLS);}
     return result;
 }

@@ -13,3 +13,5 @@ int main(void){
  for(int i=0;i<80*80;i++){image[2*i]=0xe0;image[2*i+1]=0x07;}assert(!rg_find_red(image,80,80).found);
  puts("PASS: RGB565 red region, centroid/area, largest blob, empty/green/occlusion rejection");
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

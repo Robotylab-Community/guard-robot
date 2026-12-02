@@ -6,3 +6,5 @@ static inline bool rg_auto_photo_due(bool person, int64_t now, int64_t next_atte
 {
     return person && now >= next_attempt;
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

@@ -118,4 +118,14 @@ Once connected to Wi-Fi, check the serial monitor for the robot's IP address and
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+<p align="center">
+  <img src="docs/car1.jpeg" width="550" alt="RobotGuard Fotoğraf 1">
+</p>
+
+<p align="center">
+  <img src="docs/car2.jpeg" width="550" alt="RobotGuard Fotoğraf 2">
+</p>
+
+<p align="center">
+  <img src="docs/car3.jpeg" width="550" alt="RobotGuard Fotoğraf 3">
+</p>

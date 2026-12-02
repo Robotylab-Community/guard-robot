@@ -35,3 +35,5 @@ if(NOT EXISTS "${imx219_ipa_abs}")
         "auto-exposure and no white balance. Check the ESP_IPA_JSON_CONFIG_FILE_PATH "
         "block in the project CMakeLists.txt.")
 endif()
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

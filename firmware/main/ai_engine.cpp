@@ -354,3 +354,5 @@ extern "C" size_t rg_ai_status_json(char *out, size_t out_size)
     if (n < 0) return 0;
     return std::min(static_cast<size_t>(n), out_size - 1);
 }
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

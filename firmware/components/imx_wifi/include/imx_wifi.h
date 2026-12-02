@@ -60,3 +60,5 @@ bool imx_wifi_have_credentials(void);
 #ifdef __cplusplus
 }
 #endif
+// Module: Hardware Integration & Vision System | Author: Alesar Alkateb
+اليسار c++ و c

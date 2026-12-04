@@ -10,7 +10,7 @@
 [![ESP32-C6](https://img.shields.io/badge/Wi--Fi-ESP32--C6-E7352C?style=for-the-badge&logo=espressif&logoColor=white)]()
 [![YOLO](https://img.shields.io/badge/Vision-YOLO%20%2B%20QR-00FFFF?style=for-the-badge&logo=opencv&logoColor=black)]()
 [![Web UI](https://img.shields.io/badge/Control-Web%20UI%20%2B%20OTA-1E90FF?style=for-the-badge&logo=html5&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-Apache%202.0?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
 
 <!-- Optional: Replace with a real photo or GIF of your Guard Robot in action -->
 <!-- ![Guard Robot Demo](docs/assets/guard_robot_demo.jpg) -->

@@ -119,6 +119,7 @@ Once connected to Wi-Fi, check the serial monitor for the robot's IP address and
 ## 📄 License
 This project is licensed under the Apache License 2.0
 
+## 📸 Project Photos
 <p align="center">
   <img src="docs/car1.jpeg" width="550" alt="RobotGuard Fotoğraf 1">
 </p>
